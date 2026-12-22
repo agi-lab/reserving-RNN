@@ -3431,13 +3431,32 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} RBNS Reserve Error: '
             f'mean = {res["ocl_error_preds_val"].mean():.2f}, '
-            f'std = {res["ocl_error_preds_val"].std():.2f}'
+            f'std = {res["ocl_error_preds_val"].std():.2f}, '
+            f'median = {res["ocl_error_preds_val"].median():.2f}'
         )
 
     print(
         f'Case Estimates RBNS Reserve Error: '
         f'mean = {results[0]["ocl_error_incurreds_val"].mean():.2f}, '
-        f'std = {results[0]["ocl_error_incurreds_val"].std():.2f}'
+        f'std = {results[0]["ocl_error_incurreds_val"].std():.2f}, '
+        f'median = {results[0]["ocl_error_incurreds_val"].median():.2f}'
+    )
+
+    print()
+
+    for name, res in zip(name_models, results):
+        print(
+            f'{name} Absolute RBNS Reserve Error: '
+            f'mean = {res["abs_ocl_error_preds_val"].mean():.2f}, '
+            f'std = {res["abs_ocl_error_preds_val"].std():.2f}, '
+            f'median = {res["abs_ocl_error_preds_val"].median():.2f}'
+        )
+
+    print(
+        f'Case Estimates Absolute RBNS Reserve Error: '
+        f'mean = {results[0]["abs_ocl_error_incurreds_val"].mean():.2f}, '
+        f'std = {results[0]["abs_ocl_error_incurreds_val"].std():.2f}, '
+        f'median = {results[0]["abs_ocl_error_incurreds_val"].median():.2f}'
     )
 
     print()
@@ -3446,13 +3465,15 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} MALE: '
             f'mean = {res["MALE_preds_val"].mean():.4f}, '
-            f'std = {res["MALE_preds_val"].std():.4f}'
+            f'std = {res["MALE_preds_val"].std():.4f}, '
+            f'median = {res["MALE_preds_val"].median():.4f}'
         )
 
     print(
         f'Case Estimates MALE: '
         f'mean = {results[0]["MALE_incurreds_val"].mean():.4f}, '
-        f'std = {results[0]["MALE_incurreds_val"].std():.4f}'
+        f'std = {results[0]["MALE_incurreds_val"].std():.4f}, '
+        f'median = {results[0]["MALE_incurreds_val"].median():.4f}'
     )
 
     print()
@@ -3461,13 +3482,15 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} MSLE: '
             f'mean = {res["MSLE_preds_val"].mean():.4f}, '
-            f'std = {res["MSLE_preds_val"].std():.4f}'
+            f'std = {res["MSLE_preds_val"].std():.4f}, '
+            f'median = {res["MSLE_preds_val"].median():.4f}'
         )
 
     print(
         f'Case Estimates MSLE: '
         f'mean = {results[0]["MSLE_incurreds_val"].mean():.4f}, '
-        f'std = {results[0]["MSLE_incurreds_val"].std():.4f}'
+        f'std = {results[0]["MSLE_incurreds_val"].std():.4f}, '
+        f'median = {results[0]["MALE_incurreds_val"].median():.4f}'
     )
 
     print()
@@ -3476,7 +3499,8 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} vsCE: '
             f'mean = {res["vsCE_val"].mean():.2f}, '
-            f'std = {res["vsCE_val"].std():.2f}'
+            f'std = {res["vsCE_val"].std():.2f}, '
+            f'median = {res["vsCE_val"].median():.2f}'
         )
 
     print()
@@ -3485,7 +3509,8 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} weighted vsCE (S): '
             f'mean = {res["weighted_vsCE_S_val"].mean():.2f}, '
-            f'std = {res["weighted_vsCE_S_val"].std():.2f}'
+            f'std = {res["weighted_vsCE_S_val"].std():.2f}, '
+            f'median = {res["weighted_vsCE_S_val"].median():.2f}'
         )
 
     print()
@@ -3494,7 +3519,8 @@ def test_multiple_models_multiple_datasets(fp_py_models, fp_out_models, name_mod
         print(
             f'{name} weighted vsCE (O): '
             f'mean = {res["weighted_vsCE_O_val"].mean():.2f}, '
-            f'std = {res["weighted_vsCE_O_val"].std():.2f}'
+            f'std = {res["weighted_vsCE_O_val"].std():.2f}, '
+            f'median = {res["weighted_vsCE_O_val"].median():.2f}'
         )
 
     plot_multiple_models_by_time(results, name_models)
